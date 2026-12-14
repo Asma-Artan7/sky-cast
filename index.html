@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-weather="clear">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkyCast – a glassmorphism weather app powered by Open-Meteo." />
+  <title>SkyCast – Weather Information System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <div class="app" id="app">
+    <!-- ===== Header ===== -->
+    <header class="topbar glass">
+      <div class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-cloud-sun"></i></span>
+        <span class="brand-name">SkyCast</span>
+      </div>
+
+      <div class="search" id="searchBox">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="text" placeholder="Search city…" autocomplete="off" aria-label="Search city" />
+        <button id="searchBtn" class="icon-btn small" aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button>
+        <ul class="suggestions" id="suggestions" hidden></ul>
+      </div>
+
+      <div class="actions">
+        <button id="locBtn" class="icon-btn" title="Use current location" aria-label="Use current location">
+          <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+        <div class="unit-toggle" id="unitToggle" role="group" aria-label="Temperature unit">
+          <button data-unit="C" class="active">°C</button>
+          <button data-unit="F">°F</button>
+          <span class="thumb"></span>
+        </div>
+        <button id="themeBtn" class="icon-btn" title="Toggle dark / light mode" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- ===== Main Dashboard ===== -->
+      <section class="hero glass" id="hero">
+        <div class="hero-top">
+          <div class="place">
+            <h1 id="cityName">—</h1>
+            <p id="countryName"><i class="fa-solid fa-location-dot"></i> <span>Loading…</span></p>
+          </div>
+          <button id="favBtn" class="icon-btn" title="Add to favorites" aria-label="Toggle favorite">
+            <i class="fa-regular fa-star"></i>
+          </button>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-temp">
+            <span class="temp" id="temp">--</span><span class="deg" id="tempUnit">°C</span>
+          </div>
+          <div class="hero-icon" id="heroIcon"><i class="fa-solid fa-cloud-sun"></i></div>
+        </div>
+
+        <p class="condition" id="condition">—</p>
+        <p class="hilo"><i class="fa-solid fa-arrow-up"></i> <span id="hi">--</span>° &nbsp; <i class="fa-solid fa-arrow-down"></i> <span id="lo">--</span>°</p>
+
+        <div class="hero-foot">
+          <div><i class="fa-regular fa-calendar"></i> <span id="dateText">—</span></div>
+          <div><i class="fa-regular fa-clock"></i> <span id="timeText">—</span></div>
+        </div>
+      </section>
+
+      <!-- ===== Weather Info widgets ===== -->
+      <section class="widgets" id="widgets">
+        <article class="widget glass">
+          <div class="w-head"><i class="fa-solid fa-temperature-half"></i> Feels like</div>
+          <div class="w-value"><span id="feels">--</span>°</div>
+          <div class="w-sub" id="feelsSub">—</div>
+        </article>
+
+        <article class="widget glass">
+          <div class="w-head"><i class="fa-solid fa-droplet"></i> Humidity</div>
+          <div class="w-value"><span id="humidity">--</span>%</div>
+          <div class="bar"><span id="humidityBar"></span></div>
+          <div class="w-sub" id="humiditySub">—</div>
+        </article>
+
+        <article class="widget glass">
+          <div class="w-head"><i class="fa-solid fa-wind"></i> Wind</div>
+          <div class="w-value"><span id="wind">--</span> <small id="windUnit">km/h</small></div>
+          <div class="w-sub"><i class="fa-solid fa-location-arrow" id="windArrow"></i> <span id="windDir">—</span></div>
+        </article>
+
+        <article class="widget glass">
+          <div class="w-head"><i class="fa-solid fa-cloud-rain"></i> Rain</div>
+          <div class="w-value"><span id="rain">--</span>%</div>
+          <div class="w-sub"><span id="rainAmt">--</span> expected today</div>
+        </article>
+
+        <article class="widget glass">
+          <div class="w-head"><i class="fa-solid fa-sun"></i> UV index</div>
+          <div class="w-value"><span id="uv">--</span></div>
+          <div class="uv-scale"><span id="uvMarker"></span></div>
+          <div class="w-sub" id="uvSub">—</div>
+        </article>
+
+        <article class="widget glass">
+          <div class="w-head"><i class="fa-solid fa-eye"></i> Visibility</div>
+          <div class="w-value"><span id="visibility">--</span> <small id="visUnit">km</small></div>
+          <div class="w-sub" id="visSub">—</div>
+        </article>
+
+        <article class="widget glass">
+          <div class="w-head"><i class="fa-solid fa-leaf"></i> Air quality</div>
+          <div class="w-value"><span id="aqi">--</span></div>
+          <div class="w-sub"><span class="pill" id="aqiPill">—</span></div>
+        </article>
+
+        <article class="widget glass sun-widget">
+          <div class="w-head"><i class="fa-solid fa-sun-plant-wilt"></i> Sunrise &amp; sunset</div>
+          <div class="sun-arc">
+            <svg viewBox="0 0 200 100" aria-hidden="true">
+              <path d="M10 95 A90 90 0 0 1 190 95" class="arc-bg" />
+              <path d="M10 95 A90 90 0 0 1 190 95" class="arc-fg" id="arcFg" />
+            </svg>
+            <span class="sun-dot" id="sunDot"><i class="fa-solid fa-sun"></i></span>
+          </div>
+          <div class="sun-times">
+            <div><i class="fa-solid fa-arrow-up"></i> <span id="sunrise">--:--</span></div>
+            <div><i class="fa-solid fa-arrow-down"></i> <span id="sunset">--:--</span></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== Hourly forecast ===== -->
+      <section class="hourly glass">
+        <div class="section-title"><i class="fa-regular fa-clock"></i> Hourly forecast</div>
+        <div class="hour-scroll" id="hourly"></div>
+      </section>
+
+      <!-- ===== 7-day forecast ===== -->
+      <section class="daily glass">
+        <div class="section-title"><i class="fa-solid fa-calendar-week"></i> 7-day forecast</div>
+        <ul id="daily"></ul>
+      </section>
+
+      <!-- ===== Favorites & Recents ===== -->
+      <aside class="side glass">
+        <div class="section-title"><i class="fa-solid fa-star"></i> Favorite cities</div>
+        <ul class="chips" id="favList"></ul>
+
+        <div class="section-title spaced">
+          <span><i class="fa-solid fa-clock-rotate-left"></i> Recent searches</span>
+          <button id="clearRecent" class="link-btn">Clear</button>
+        </div>
+        <ul class="chips" id="recentList"></ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Built with vanilla JavaScript
+    </footer>
+  </div>
+
+  <!-- Day detail modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn small modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Loader & toasts -->
+  <div class="loader" id="loader" hidden><span></span></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
