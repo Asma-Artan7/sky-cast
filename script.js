@@ -619,7 +619,8 @@ function init() {
   renderLists();
 
   // Open the last viewed city, or fall back to the default
-  loadPlace(store.get(STORAGE.last, DEFAULT_PLACE), { addToRecents: false });
+  localStorage.removeItem('skycast_last_place');
+loadPlace(DEFAULT_PLACE, { addToRecents: false });
 }
 
 document.addEventListener('DOMContentLoaded', init);
