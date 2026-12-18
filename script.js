@@ -20,7 +20,7 @@ const STORAGE = {
   last:      'skycast_last_place',
 };
 
-const DEFAULT_PLACE = { name: 'Mogadishu', country: 'Somalia', lat: 2.0469, lon: 45.3182 };
+const DEFAULT_PLACE = { name: 'Hargeisa', country: 'Somaliland', lat: 2.0469, lon: 45.3182 };
 const MAX_RECENTS = 6;
 const MAX_FAVORITES = 12;
 
